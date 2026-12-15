@@ -1,0 +1,23 @@
+# 构建产物
+bin/
+obj/
+*.exe
+*.pdb
+*.dll
+!src/**/*.cs
+
+# 内嵌引擎资源（体积大、属第三方 GPL 二进制，不随仓库分发，见 README 获取说明）
+engine.zip
+engine_amule.zip
+
+# 二进制图标（不随仓库分发，可自行替换或移除 csproj 中的 ApplicationIcon）
+*.ico
+
+# 本地数据/日志
+*.log
+*.user
+*.suo
+.vs/
+
+# 运行期数据目录（默认在 %LOCALAPPDATA%\MagnetDL，不应入库）
+MagnetDL/
