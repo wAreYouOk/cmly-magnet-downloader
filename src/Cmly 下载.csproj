@@ -32,7 +32,16 @@
   <ItemGroup>
     <Compile Include="AssemblyInfo.cs" />
     <Compile Include="Program.cs" />
+    <!-- 主窗口按 partial 分部类拆分：逻辑同原单文件 MainForm.cs -->
     <Compile Include="MainForm.cs" />
+    <Compile Include="MainForm.Window.cs" />
+    <Compile Include="MainForm.Shell.cs" />
+    <Compile Include="MainForm.Search.cs" />
+    <Compile Include="MainForm.Download.cs" />
+    <Compile Include="MainForm.Settings.cs" />
+    <Compile Include="MainForm.List.cs" />
+    <Compile Include="MainForm.Logic.Engine.cs" />
+    <Compile Include="MainForm.Logic.Tasks.cs" />
     <Compile Include="Ui.cs" />
     <Compile Include="Sources.cs" />
     <Compile Include="TorrentItem.cs" />
@@ -58,4 +67,3 @@
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
-
