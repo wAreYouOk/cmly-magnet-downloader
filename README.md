@@ -34,23 +34,34 @@
 ## 目录结构
 
 ```
-src/                 程序源码（C#）
-  Program.cs         入口 + 单实例互斥 + AppUserModelID
-  MainForm.cs        主窗口：三视图、自绘列表、引擎调度、主题切换
-  Ui.cs              双主题调色板 + 自绘控件
-  Sources.cs         三源搜索（BTSOW/BT磁力天堂/海盗湾）
-  TorrentItem.cs     搜索结果模型
-  QbitClient.cs      qBittorrent WebUI 客户端
-  AmuleClient.cs     aMule amuled+amuleapi REST 客户端
-  EnginePack.cs      内嵌引擎解包部署 + 防火墙放行
-  AssemblyInfo.cs    程序集元数据（版本 0.1.0.0）
-  Cmly 下载.csproj   工程文件
-  app.manifest       DPI 感知清单
+src/                     程序源码（C#）
+  Program.cs             入口 + 单实例互斥 + AppUserModelID
+  MainForm.cs            主窗口：字段 + 构造函数（partial 分部类的壳）
+  MainForm.Window.cs     无边框窗口：圆角/拖动/八向拉伸/最大化/最小化
+  MainForm.Shell.cs      外壳：顶栏、状态栏、侧边导航、视图切换、Toast
+  MainForm.Search.cs     磁力搜索视图 + 相关性过滤 + 结果填充
+  MainForm.Download.cs   下载任务视图 + 操作按钮自动换行布局
+  MainForm.Settings.cs   设置视图（主题/目录/限速/并发数/引擎状态）
+  MainForm.List.cs       自绘列表：列宽自适应、表头排序、进度条/状态胶囊
+  MainForm.Logic.Engine.cs 引擎部署、看门狗、拖放添加、设置读写
+  MainForm.Logic.Tasks.cs  任务轮询刷新、并发下载数限制
+  Ui.cs                  双主题调色板 + 自绘控件
+  Sources.cs             三源搜索（BTSOW/BT磁力天堂/海盗湾）
+  TorrentItem.cs         搜索结果模型
+  QbitClient.cs          qBittorrent WebUI 客户端
+  AmuleClient.cs         aMule amuled+amuleapi REST 客户端
+  EnginePack.cs          内嵌引擎解包部署 + 防火墙放行
+  AssemblyInfo.cs        程序集元数据（版本 0.1.0.0）
+  Cmly 下载.csproj       工程文件
+  app.manifest           DPI 感知清单
 docs/
-  使用说明.md         面向使用者的完整说明与历次修复记录
-  DESIGN.md          源码设计要点与踩坑备忘
-LICENSE              MIT 许可证（适用于本程序原创源码）
+  使用说明.md             面向使用者的使用说明与常见问题
+  DESIGN.md              源码设计要点与踩坑备忘
+LICENSE                  MIT 许可证（适用于本程序原创源码）
 ```
+
+> 主窗口为避免单文件过长，按职责拆成 9 个 `partial` 分部类（均属同一个 `MainForm` 类），
+> 阅读时可当作一张图的多个分区，不影响编译与运行。
 
 ## 构建说明
 
