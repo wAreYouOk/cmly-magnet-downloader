@@ -1,5 +1,7 @@
 # Cmly 下载 · cmly-magnet-downloader
 
+[English](./README.en.md)
+
 磁力搜索 + 双引擎下载一体的 Windows 桌面程序（WinForms / .NET Framework 4.8 / x64）。
 
 > ## ⚠️ 重要声明
